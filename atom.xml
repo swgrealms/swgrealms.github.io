@@ -5,8 +5,153 @@
     <link rel="self" type="application/atom+xml" href="https://www.swgrealms.com/atom.xml"/>
     <link rel="alternate" type="text/html" href="https://www.swgrealms.com"/>
     <generator uri="https://www.getzola.org/">Zola</generator>
-    <updated>2025-09-01T00:00:00+00:00</updated>
+    <updated>2025-11-16T00:00:00+00:00</updated>
     <id>https://www.swgrealms.com/atom.xml</id>
+    <entry xml:lang="en">
+        <title>Developer Update 004 - Privacy, Protocol, and Platform Foundations</title>
+        <published>2025-11-16T00:00:00+00:00</published>
+        <updated>2025-11-16T00:00:00+00:00</updated>
+        
+        <author>
+          <name>
+            
+              Unknown
+            
+          </name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://www.swgrealms.com/updates/developer-update-004-privacy-protocol-platform-foundations/"/>
+        <id>https://www.swgrealms.com/updates/developer-update-004-privacy-protocol-platform-foundations/</id>
+        
+        <content type="html" xml:base="https://www.swgrealms.com/updates/developer-update-004-privacy-protocol-platform-foundations/">&lt;p&gt;Over the past 2.5 months, I&#x27;ve been heads-down building the critical infrastructure that makes SWGRealms different from traditional SWG hosting. While much of this work is invisible to players, it&#x27;s the foundation that enables galaxy owners to run communities without worrying about security breaches, and gives players confidence that their personal information stays private.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;the-privacy-problem-we-re-solving&quot;&gt;The Privacy Problem We&#x27;re Solving&lt;&#x2F;h2&gt;
+&lt;p&gt;In traditional SWG hosting, galaxy owners need database access to manage accounts, handle bans, and run their servers. This makes perfect sense for a single community, but it creates a serious privacy issue: galaxy owners can see player passwords (even if hashed), email addresses, IP addresses, and login history.&lt;&#x2F;p&gt;
+&lt;p&gt;Think about it like this: if you play on three different galaxies, three different server owners have access to your personal information. If any one of them gets hacked, your data from all three communities could be exposed. And if you reuse passwords (many do, even though they shouldn&#x27;t), the problem multiplies.&lt;&#x2F;p&gt;
+&lt;p&gt;This isn&#x27;t a criticism of galaxy owners. They&#x27;re running communities, not security operations. But asking them to be both creates a difficult situation where well-meaning server admins become responsible for protecting sensitive user data without the resources or expertise to do it properly.&lt;&#x2F;p&gt;
+&lt;p&gt;Additionally in a multi-galaxy service like SWGRealms players want persistent identity but they also want to be able to play multiple galaxies in peace without galaxy owners knowing where else they&#x27;re playing.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;the-solution-privacy-by-architecture&quot;&gt;The Solution: Privacy by Architecture&lt;&#x2F;h2&gt;
+&lt;p&gt;Over the past few months, I&#x27;ve completely restructured how Core3 (the SWG server software) handles authentication and character management. Instead of galaxy owners having direct database access to player accounts, all account operations now flow through a centralized API server that I built, the SWGRealms API server.&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;strong&gt;What this means in practice:&lt;&#x2F;strong&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;When you connect to SWGRealms, here&#x27;s what happens:&lt;&#x2F;p&gt;
+&lt;ol&gt;
+&lt;li&gt;You enter your username and password into the SWGRealms login server&lt;&#x2F;li&gt;
+&lt;li&gt;The login server validates your credentials through the SWGRealms API server&lt;&#x2F;li&gt;
+&lt;li&gt;An encrypted session token is returned to your client.&lt;&#x2F;li&gt;
+&lt;li&gt;You see a list of galaxies and select which one to join&lt;&#x2F;li&gt;
+&lt;li&gt;When you &quot;zone in&quot; to your chosen galaxy, the galaxy server asks the API server &quot;Is this session valid?&quot;&lt;&#x2F;li&gt;
+&lt;li&gt;The API server responds with &quot;Yes, this is player #12345&quot; or &quot;No, invalid session&quot;&lt;&#x2F;li&gt;
+&lt;li&gt;The galaxy loads your characters and you start playing&lt;&#x2F;li&gt;
+&lt;&#x2F;ol&gt;
+&lt;p&gt;This is an important distinction from traditional hosting: you don&#x27;t log in directly to a galaxy. The SWGRealms login server and API server handle all the sensitive authentication and private data before you ever connect to a galaxy server.&lt;&#x2F;p&gt;
+&lt;p&gt;The galaxy owner never sees your password, never sees your email, and never sees your real IP address. Instead, they receive an encrypted IP address that&#x27;s useless for tracking you down or launching attacks against your home network. This protects you from DDoS attacks or doxxing attempts.&lt;&#x2F;p&gt;
+&lt;p&gt;Galaxy owners get exactly the information they need to run their community (your player ID, character names, ban status) and nothing more. Your account ID and encrypted IP is unique to each galaxy so they can&#x27;t coordinate with other galaxies to grief you. They can still report players for abuse and the SWGRealms staff can validate the actual user and the real IP address they&#x27;re connecting from to take any needed actions such as blocking in the firewall or account bans.&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;strong&gt;For galaxy owners&lt;&#x2F;strong&gt;, SWGRealms takes on the security and scale so you&#x27;re no longer responsible for securing sensitive player data. You can focus on building great content and managing your community without worrying about being the next security breach headline. You also don&#x27;t have to worry about someone on your staff doing inappropriate things with people&#x27;s personal data. Even galaxy customer service representatives are restricted to just galaxy-specific data; they can&#x27;t access personal account information.&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;strong&gt;For the community&lt;&#x2F;strong&gt;, this makes it easy to launch a new server without having to worry about sign-ups, and getting people connected, dealing with client configurations etc, all of that is handled by SWGRealms and the central services. You can go from launch to a thousand players online in an hour if your idea is popular enough! It also makes it easy and safe for players to try different servers out to see what the other communities and servers are like.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;development-work-by-the-numbers&quot;&gt;Development Work By The Numbers&lt;&#x2F;h2&gt;
+&lt;p&gt;To give you a sense of the work since the last developer update:&lt;&#x2F;p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;59,543 lines of code written&lt;&#x2F;strong&gt; (excluding documentation)&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;strong&gt;170 commits&lt;&#x2F;strong&gt; across 4 different codebases&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;strong&gt;~1,000 pages&lt;&#x2F;strong&gt; if you printed it all out&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;strong&gt;Equivalent to writing 4-5 novels&lt;&#x2F;strong&gt; worth of technical content&lt;&#x2F;li&gt;
+&lt;&#x2F;ul&gt;
+&lt;p&gt;The largest piece was building a complete network protocol decoder from scratch (more on that below) which alone represents about 82% of the code. This tool converts packet captures into a format we can use (JSON) for testing complex tasks. I used it to analyze old packet captures I personally collected when the game was live, filling in gaps in what we had in Core3&#x27;s implementation. It also enables automated testing. With each code change, we can now run automated login sequences, test the server and various admin functions, and verify logout. Over time this will become the foundation for scaled load testing to see how well SWGRealms can scale to thousands of players online at one time. The goal is stable, repeatable deployments, and new server launches that go off without a hitch due to our ability to &quot;load test&quot; them in advance of players logging in.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;what-got-built&quot;&gt;What Got Built&lt;&#x2F;h2&gt;
+&lt;h3 id=&quot;1-privacy-first-api-layer-swgrealms-api-server&quot;&gt;1. Privacy-First API Layer (SWGRealms API Server)&lt;&#x2F;h3&gt;
+&lt;p&gt;The SWGRealms API authentication service now handles everything account-related:&lt;&#x2F;p&gt;
+&lt;ul&gt;
+&lt;li&gt;Login validation with your credentials never leaving the secure system&lt;&#x2F;li&gt;
+&lt;li&gt;Account ban management without exposing player information&lt;&#x2F;li&gt;
+&lt;li&gt;Character creation and name reservation&lt;&#x2F;li&gt;
+&lt;li&gt;Per-galaxy ban lists (each galaxy controls their own community standards)&lt;&#x2F;li&gt;
+&lt;li&gt;Session management with one-time-use tokens to prevent replay attacks&lt;&#x2F;li&gt;
+&lt;li&gt;IP address encryption, galaxy servers only receive encrypted IPs, protecting players from DDoS or doxxing&lt;&#x2F;li&gt;
+&lt;li&gt;IP proxy capability to shield galaxies against various network attacks&lt;&#x2F;li&gt;
+&lt;li&gt;Universe-wide banned account blocking across all galaxies, keeping load off individual galaxy servers&lt;&#x2F;li&gt;
+&lt;li&gt;Galaxy owners and customer service reps can still manage character and account bans for their specific galaxy&lt;&#x2F;li&gt;
+&lt;&#x2F;ul&gt;
+&lt;h3 id=&quot;2-protocol-research-toolkit-swgdump&quot;&gt;2. Protocol Research Toolkit (swgdump)&lt;&#x2F;h3&gt;
+&lt;p&gt;SWG uses a custom network protocol that&#x27;s quite complex. It has encryption, packet reordering, fragmentation, and a dozen other technical details. To properly test our authentication system and understand exactly what&#x27;s happening on the network, I built a complete packet decoder from scratch.&lt;&#x2F;p&gt;
+&lt;p&gt;Think of it like building a microscope to examine network traffic. This tool can read captured network data and tell us exactly what messages are being sent, in what order, and with what content. It&#x27;s already proven invaluable for debugging issues and will be essential for future protocol analysis.&lt;&#x2F;p&gt;
+&lt;p&gt;The cool part? I validated it against existing tools and it decodes packets with 100% accuracy including support for pre-CU and NGE packet captures. I tested it against 2 million packets I personally captured from servers when the game was live.&lt;&#x2F;p&gt;
+&lt;h3 id=&quot;3-automated-testing-infrastructure&quot;&gt;3. Automated Testing Infrastructure&lt;&#x2F;h3&gt;
+&lt;p&gt;To make sure our authentication changes don&#x27;t break existing functionality, I built an automated testing tool that can:&lt;&#x2F;p&gt;
+&lt;ul&gt;
+&lt;li&gt;Log into servers automatically&lt;&#x2F;li&gt;
+&lt;li&gt;Create and delete characters programmatically&lt;&#x2F;li&gt;
+&lt;li&gt;Navigate through the zone connection process&lt;&#x2F;li&gt;
+&lt;li&gt;Automate commands such as admin commands like &#x2F;setfirstname to test character changes&lt;&#x2F;li&gt;
+&lt;li&gt;Generate reports in a format that testing systems can verify&lt;&#x2F;li&gt;
+&lt;&#x2F;ul&gt;
+&lt;p&gt;This means every time I make a change to the SWGRealms API code, I can automatically test that login still works, character creation still works, name changes work, and nothing broke. This kind of automation is critical for maintaining quality as the platform grows.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;what-this-enables&quot;&gt;What This Enables&lt;&#x2F;h2&gt;
+&lt;p&gt;All of this infrastructure work creates the foundation for features that weren&#x27;t previously possible:&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;strong&gt;Cross-Galaxy Character Names&lt;&#x2F;strong&gt;: Because we have centralized identity and comprehensive APIs, we can let players keep their name across galaxies for shared universal names.&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;strong&gt;Unified Ban Management&lt;&#x2F;strong&gt;: If a player is toxic across multiple galaxies, communities can share ban information without sharing the personal data behind it.&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;strong&gt;Galaxy Management Dashboards&lt;&#x2F;strong&gt;: With complete character and account APIs, galaxy owners can get admin interfaces instead of raw database queries.&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;strong&gt;Automated Testing&lt;&#x2F;strong&gt;: Before pushing updates to live galaxies, we automatically verify everything is working as expected, limiting the number of times players or galaxy owners have to find bugs after we update the server.&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;strong&gt;Protocol-Level Debugging&lt;&#x2F;strong&gt;: When weird issues happen, we can capture network traffic and see exactly what&#x27;s going wrong.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;for-the-technical-crowd&quot;&gt;For the Technical Crowd&lt;&#x2F;h2&gt;
+&lt;p&gt;&lt;strong&gt;Authentication Architecture:&lt;&#x2F;strong&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;The new architecture moves from direct MySQL access to API-mediated access using REST endpoints. Core3 now uses a persistent HTTP client with connection reuse, reducing API latency by 90% compared to creating new connections for each request.&lt;&#x2F;p&gt;
+&lt;p&gt;All account operations (login, ban management, character creation) flow through the SWGRealms API server, which maintains the authoritative account database. Galaxy servers receive opaque identifiers and minimal account metadata.&lt;&#x2F;p&gt;
+&lt;p&gt;Session tokens use encrypted IP addresses (EIP) for privacy-preserving session validation without exposing end-user&#x2F;player details.&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;strong&gt;Code Statistics:&lt;&#x2F;strong&gt;&lt;&#x2F;p&gt;
+&lt;ul&gt;
+&lt;li&gt;Core3: +7,915 &#x2F; -4,657 lines (SWGRealmsAPI integration)&lt;&#x2F;li&gt;
+&lt;li&gt;SWGRealms API Server: +5,799 &#x2F; -589 lines (complete API implementation)&lt;&#x2F;li&gt;
+&lt;li&gt;swgdump: +45,577 &#x2F; -6,618 lines (protocol decoder from scratch)&lt;&#x2F;li&gt;
+&lt;li&gt;swgrealms-platform: +252 &#x2F; -169 lines (username validation)&lt;&#x2F;li&gt;
+&lt;&#x2F;ul&gt;
+&lt;p&gt;&lt;strong&gt;Protocol Decoder (swgdump):&lt;&#x2F;strong&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;Built a complete C++17 implementation of SWG&#x27;s custom UDP transport layer:&lt;&#x2F;p&gt;
+&lt;ul&gt;
+&lt;li&gt;Reliable channel state management with reordering and fragment aggregation&lt;&#x2F;li&gt;
+&lt;li&gt;Multiple encryption passes (identity, XOR, XOR buffer with LCG key stream)&lt;&#x2F;li&gt;
+&lt;li&gt;CRC verification (1-4 byte CRC-32)&lt;&#x2F;li&gt;
+&lt;li&gt;Support for both Pre-CU and NGE protocol variants&lt;&#x2F;li&gt;
+&lt;li&gt;Modular parser registry for extensibility&lt;&#x2F;li&gt;
+&lt;li&gt;100% validation against reference implementations&lt;&#x2F;li&gt;
+&lt;&#x2F;ul&gt;
+&lt;p&gt;The decoder successfully parses all baseline message types (PLAY, CREO, TANO, SHIP, etc.) and object controller messages, with structured JSON output for each.&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;strong&gt;Testing Infrastructure:&lt;&#x2F;strong&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;Created new client with an action-based architecture:&lt;&#x2F;p&gt;
+&lt;ul&gt;
+&lt;li&gt;LoginAccountAction: automated credential validation&lt;&#x2F;li&gt;
+&lt;li&gt;CreateCharacterAction: character creation with full customization&lt;&#x2F;li&gt;
+&lt;li&gt;ConnectToZoneAction: zone connection and scene loading verification&lt;&#x2F;li&gt;
+&lt;li&gt;Action dependency management for complex test scenarios&lt;&#x2F;li&gt;
+&lt;li&gt;JSON output for CI&#x2F;CD integration&lt;&#x2F;li&gt;
+&lt;&#x2F;ul&gt;
+&lt;h2 id=&quot;looking-forward&quot;&gt;Looking Forward&lt;&#x2F;h2&gt;
+&lt;p&gt;This foundation work enables the next phase:&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;strong&gt;Automated Galaxy Provisioning&lt;&#x2F;strong&gt;: With all the APIs in place, spinning up new galaxies becomes a matter of clicking a button rather than manual server configuration.&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;strong&gt;Galaxy Management Dashboard&lt;&#x2F;strong&gt;: Now that we have complete character and galaxy APIs, I can build the web interface that lets galaxy owners manage their communities without touching databases directly.&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;strong&gt;Multi-Galaxy Analytics&lt;&#x2F;strong&gt;: With centralized data (but protected privacy), we can show galaxy owners how their community is growing without compromising individual player privacy.&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;strong&gt;Advanced Security Features&lt;&#x2F;strong&gt;: The API architecture makes it straightforward to add features like two factor authentication (2FA), anomaly detection, and account security alerts.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;the-boring-but-critical-work&quot;&gt;The Boring But Critical Work&lt;&#x2F;h2&gt;
+&lt;p&gt;I know this update is less flashy than &quot;look at this cool new feature!&quot; But this is the work that makes SWGRealms fundamentally different from traditional hosting. It&#x27;s the difference between hoping nobody hacks your server and knowing that even if they do, player passwords and personal information aren&#x27;t at risk.&lt;&#x2F;p&gt;
+&lt;p&gt;It&#x27;s the foundation that lets us build features that would be impossible with direct database access. And it&#x27;s the infrastructure that lets the platform scale from a handful of beta galaxies to potentially hundreds of communities without falling apart.&lt;&#x2F;p&gt;
+&lt;p&gt;Think of it like building a house. You don&#x27;t see the foundation once the walls are up, but everything depends on getting it right.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;development-philosophy&quot;&gt;Development Philosophy&lt;&#x2F;h2&gt;
+&lt;p&gt;One thing I&#x27;ve learned from decades in this space: &lt;strong&gt;security is job zero&lt;&#x2F;strong&gt;. You can&#x27;t bolt it on later. Every design decision in this update prioritizes protecting player privacy and enabling galaxy owners to focus on their communities rather than security operations.&lt;&#x2F;p&gt;
+&lt;p&gt;The privacy architecture isn&#x27;t just about compliance or checking boxes. It&#x27;s about building trust. Players should trust that their information is protected. Galaxy owners should trust that they won&#x27;t be responsible for the next data breach.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;timeline-reality-check&quot;&gt;Timeline Reality Check&lt;&#x2F;h2&gt;
+&lt;p&gt;This work took 2.5 months of concentrated effort, roughly the equivalent of writing 4-5 novels worth of technical content, all validated to work correctly. For a volunteer project, that&#x27;s the reality of building something properly rather than cutting corners.&lt;&#x2F;p&gt;
+&lt;p&gt;I&#x27;d rather take the time to get the foundation right than rush forward and have to rebuild it later when we discover the shortcuts don&#x27;t scale or don&#x27;t protect privacy properly.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;what-s-next&quot;&gt;What&#x27;s Next&lt;&#x2F;h2&gt;
+&lt;p&gt;With the authentication foundation complete, I&#x27;m moving into:&lt;&#x2F;p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;Galaxy Automation&lt;&#x2F;strong&gt;: Launching new galaxies that leverage the SWGRealms API and development pipeline&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;strong&gt;Galaxy Management Dashboard&lt;&#x2F;strong&gt;: Visual tools for galaxy owners to manage their communities&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;strong&gt;Analytics Platform&lt;&#x2F;strong&gt;: Show galaxy owners community health without compromising privacy&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;strong&gt;Documentation&lt;&#x2F;strong&gt;: Comprehensive guides for galaxy owners integrating with the platform&lt;&#x2F;li&gt;
+&lt;&#x2F;ol&gt;
+&lt;hr &#x2F;&gt;
+&lt;p&gt;&lt;em&gt;Questions about the privacy architecture or interested in beta testing? Contact us at &lt;a href=&quot;mailto:interested@swgrealms.com&quot;&gt;interested@swgrealms.com&lt;&#x2F;a&gt;.&lt;&#x2F;em&gt;&lt;&#x2F;p&gt;
+</content>
+        
+    </entry>
     <entry xml:lang="en">
         <title>Developer Update 003 - User migration and Developer Interview</title>
         <published>2025-09-01T00:00:00+00:00</published>

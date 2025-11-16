@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<!-- Primary Meta Tags -->
+    <title>SWGRealms - Managed Star Wars Galaxies Hosting</title>
+	<meta name="title" content="SWGRealms - Managed Star Wars Galaxies Hosting">
+	<meta name="description" content="Managed hosting platform for Star Wars Galaxies communities. Focus on building great experiences, not managing servers.">
+
+	<!-- RSS Feed -->
+	<link rel="alternate" type="application/rss+xml" title="SWGRealms - Managed Star Wars Galaxies Hosting" href="https://www.swgrealms.com/atom.xml">
+	<link rel="alternate" type="application/atom+xml" title="SWGRealms - Managed Star Wars Galaxies Hosting" href="https://www.swgrealms.com/atom.xml">
+
+	<!-- Open Graph / Facebook / Discord -->
+	<meta property="og:type" content="website">
+	<meta property="og:url" content="https:&amp;#x2F;&amp;#x2F;www.swgrealms.com">
+	<meta property="og:title" content="SWGRealms - Managed Star Wars Galaxies Hosting">
+	<meta property="og:description" content="Managed hosting platform for Star Wars Galaxies communities. Focus on building great experiences, not managing servers.">
+	<meta property="og:image" content="https://www.swgrealms.com/images/og-image.jpg">
+
+	<!-- Twitter -->
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:url" content="https:&amp;#x2F;&amp;#x2F;www.swgrealms.com">
+	<meta name="twitter:title" content="SWGRealms - Managed Star Wars Galaxies Hosting">
+	<meta name="twitter:description" content="Managed hosting platform for Star Wars Galaxies communities. Focus on building great experiences, not managing servers.">
+	<meta name="twitter:image" content="https://www.swgrealms.com/images/og-image.jpg">
+
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="top-nav">
+        <div class="nav-container">
+            <div class="nav-left">
+                <a href="/" class="nav-logo-link">
+                    <img src="/swgrealms_logo_sm.png" class="nav-logo" alt="SWGRealms Logo">
+                </a>
+                <div class="nav-items">
+                    
+                        
+                            <a href="&#x2F;" class="nav-item">Home</a>
+                        
+                            <a href="&#x2F;about&#x2F;" class="nav-item">About</a>
+                        
+                            <a href="&#x2F;updates&#x2F;" class="nav-item">Updates</a>
+                        
+                            <a href="&#x2F;support&#x2F;" class="nav-item">Support</a>
+                        
+                    
+                </div>
+            </div>
+            <div class="nav-right">
+                <a href="/login/" class="nav-auth-btn nav-login-btn">Login</a>
+                <a href="/register/" class="nav-auth-btn nav-register-btn">Register</a>
+            </div>
+            <div class="mobile-menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+        <div class="mobile-nav">
+            
+                
+                    <a href="&#x2F;" class="mobile-nav-item">Home</a>
+                
+                    <a href="&#x2F;about&#x2F;" class="mobile-nav-item">About</a>
+                
+                    <a href="&#x2F;updates&#x2F;" class="mobile-nav-item">Updates</a>
+                
+                    <a href="&#x2F;support&#x2F;" class="mobile-nav-item">Support</a>
+                
+            
+        </div>
+    </nav>
+
+    <div class="content">
+        
+<div class="section">
+    <article class="post">
+        <header class="post-header">
+            <h1>Developer Update 004 - Privacy, Protocol, and Platform Foundations</h1>
+            <div class="post-meta">
+                <time datetime="2025-11-16">November 16, 2025</time>
+            </div>
+        </header>
+        
+        <div class="post-content">
+            <p>Over the past 2.5 months, I've been heads-down building the critical infrastructure that makes SWGRealms different from traditional SWG hosting. While much of this work is invisible to players, it's the foundation that enables galaxy owners to run communities without worrying about security breaches, and gives players confidence that their personal information stays private.</p>
+<h2 id="the-privacy-problem-we-re-solving">The Privacy Problem We're Solving</h2>
+<p>In traditional SWG hosting, galaxy owners need database access to manage accounts, handle bans, and run their servers. This makes perfect sense for a single community, but it creates a serious privacy issue: galaxy owners can see player passwords (even if hashed), email addresses, IP addresses, and login history.</p>
+<p>Think about it like this: if you play on three different galaxies, three different server owners have access to your personal information. If any one of them gets hacked, your data from all three communities could be exposed. And if you reuse passwords (many do, even though they shouldn't), the problem multiplies.</p>
+<p>This isn't a criticism of galaxy owners. They're running communities, not security operations. But asking them to be both creates a difficult situation where well-meaning server admins become responsible for protecting sensitive user data without the resources or expertise to do it properly.</p>
+<p>Additionally in a multi-galaxy service like SWGRealms players want persistent identity but they also want to be able to play multiple galaxies in peace without galaxy owners knowing where else they're playing.</p>
+<h2 id="the-solution-privacy-by-architecture">The Solution: Privacy by Architecture</h2>
+<p>Over the past few months, I've completely restructured how Core3 (the SWG server software) handles authentication and character management. Instead of galaxy owners having direct database access to player accounts, all account operations now flow through a centralized API server that I built, the SWGRealms API server.</p>
+<p><strong>What this means in practice:</strong></p>
+<p>When you connect to SWGRealms, here's what happens:</p>
+<ol>
+<li>You enter your username and password into the SWGRealms login server</li>
+<li>The login server validates your credentials through the SWGRealms API server</li>
+<li>An encrypted session token is returned to your client.</li>
+<li>You see a list of galaxies and select which one to join</li>
+<li>When you "zone in" to your chosen galaxy, the galaxy server asks the API server "Is this session valid?"</li>
+<li>The API server responds with "Yes, this is player #12345" or "No, invalid session"</li>
+<li>The galaxy loads your characters and you start playing</li>
+</ol>
+<p>This is an important distinction from traditional hosting: you don't log in directly to a galaxy. The SWGRealms login server and API server handle all the sensitive authentication and private data before you ever connect to a galaxy server.</p>
+<p>The galaxy owner never sees your password, never sees your email, and never sees your real IP address. Instead, they receive an encrypted IP address that's useless for tracking you down or launching attacks against your home network. This protects you from DDoS attacks or doxxing attempts.</p>
+<p>Galaxy owners get exactly the information they need to run their community (your player ID, character names, ban status) and nothing more. Your account ID and encrypted IP is unique to each galaxy so they can't coordinate with other galaxies to grief you. They can still report players for abuse and the SWGRealms staff can validate the actual user and the real IP address they're connecting from to take any needed actions such as blocking in the firewall or account bans.</p>
+<p><strong>For galaxy owners</strong>, SWGRealms takes on the security and scale so you're no longer responsible for securing sensitive player data. You can focus on building great content and managing your community without worrying about being the next security breach headline. You also don't have to worry about someone on your staff doing inappropriate things with people's personal data. Even galaxy customer service representatives are restricted to just galaxy-specific data; they can't access personal account information.</p>
+<p><strong>For the community</strong>, this makes it easy to launch a new server without having to worry about sign-ups, and getting people connected, dealing with client configurations etc, all of that is handled by SWGRealms and the central services. You can go from launch to a thousand players online in an hour if your idea is popular enough! It also makes it easy and safe for players to try different servers out to see what the other communities and servers are like.</p>
+<h2 id="development-work-by-the-numbers">Development Work By The Numbers</h2>
+<p>To give you a sense of the work since the last developer update:</p>
+<ul>
+<li><strong>59,543 lines of code written</strong> (excluding documentation)</li>
+<li><strong>170 commits</strong> across 4 different codebases</li>
+<li><strong>~1,000 pages</strong> if you printed it all out</li>
+<li><strong>Equivalent to writing 4-5 novels</strong> worth of technical content</li>
+</ul>
+<p>The largest piece was building a complete network protocol decoder from scratch (more on that below) which alone represents about 82% of the code. This tool converts packet captures into a format we can use (JSON) for testing complex tasks. I used it to analyze old packet captures I personally collected when the game was live, filling in gaps in what we had in Core3's implementation. It also enables automated testing. With each code change, we can now run automated login sequences, test the server and various admin functions, and verify logout. Over time this will become the foundation for scaled load testing to see how well SWGRealms can scale to thousands of players online at one time. The goal is stable, repeatable deployments, and new server launches that go off without a hitch due to our ability to "load test" them in advance of players logging in.</p>
+<h2 id="what-got-built">What Got Built</h2>
+<h3 id="1-privacy-first-api-layer-swgrealms-api-server">1. Privacy-First API Layer (SWGRealms API Server)</h3>
+<p>The SWGRealms API authentication service now handles everything account-related:</p>
+<ul>
+<li>Login validation with your credentials never leaving the secure system</li>
+<li>Account ban management without exposing player information</li>
+<li>Character creation and name reservation</li>
+<li>Per-galaxy ban lists (each galaxy controls their own community standards)</li>
+<li>Session management with one-time-use tokens to prevent replay attacks</li>
+<li>IP address encryption, galaxy servers only receive encrypted IPs, protecting players from DDoS or doxxing</li>
+<li>IP proxy capability to shield galaxies against various network attacks</li>
+<li>Universe-wide banned account blocking across all galaxies, keeping load off individual galaxy servers</li>
+<li>Galaxy owners and customer service reps can still manage character and account bans for their specific galaxy</li>
+</ul>
+<h3 id="2-protocol-research-toolkit-swgdump">2. Protocol Research Toolkit (swgdump)</h3>
+<p>SWG uses a custom network protocol that's quite complex. It has encryption, packet reordering, fragmentation, and a dozen other technical details. To properly test our authentication system and understand exactly what's happening on the network, I built a complete packet decoder from scratch.</p>
+<p>Think of it like building a microscope to examine network traffic. This tool can read captured network data and tell us exactly what messages are being sent, in what order, and with what content. It's already proven invaluable for debugging issues and will be essential for future protocol analysis.</p>
+<p>The cool part? I validated it against existing tools and it decodes packets with 100% accuracy including support for pre-CU and NGE packet captures. I tested it against 2 million packets I personally captured from servers when the game was live.</p>
+<h3 id="3-automated-testing-infrastructure">3. Automated Testing Infrastructure</h3>
+<p>To make sure our authentication changes don't break existing functionality, I built an automated testing tool that can:</p>
+<ul>
+<li>Log into servers automatically</li>
+<li>Create and delete characters programmatically</li>
+<li>Navigate through the zone connection process</li>
+<li>Automate commands such as admin commands like /setfirstname to test character changes</li>
+<li>Generate reports in a format that testing systems can verify</li>
+</ul>
+<p>This means every time I make a change to the SWGRealms API code, I can automatically test that login still works, character creation still works, name changes work, and nothing broke. This kind of automation is critical for maintaining quality as the platform grows.</p>
+<h2 id="what-this-enables">What This Enables</h2>
+<p>All of this infrastructure work creates the foundation for features that weren't previously possible:</p>
+<p><strong>Cross-Galaxy Character Names</strong>: Because we have centralized identity and comprehensive APIs, we can let players keep their name across galaxies for shared universal names.</p>
+<p><strong>Unified Ban Management</strong>: If a player is toxic across multiple galaxies, communities can share ban information without sharing the personal data behind it.</p>
+<p><strong>Galaxy Management Dashboards</strong>: With complete character and account APIs, galaxy owners can get admin interfaces instead of raw database queries.</p>
+<p><strong>Automated Testing</strong>: Before pushing updates to live galaxies, we automatically verify everything is working as expected, limiting the number of times players or galaxy owners have to find bugs after we update the server.</p>
+<p><strong>Protocol-Level Debugging</strong>: When weird issues happen, we can capture network traffic and see exactly what's going wrong.</p>
+<h2 id="for-the-technical-crowd">For the Technical Crowd</h2>
+<p><strong>Authentication Architecture:</strong></p>
+<p>The new architecture moves from direct MySQL access to API-mediated access using REST endpoints. Core3 now uses a persistent HTTP client with connection reuse, reducing API latency by 90% compared to creating new connections for each request.</p>
+<p>All account operations (login, ban management, character creation) flow through the SWGRealms API server, which maintains the authoritative account database. Galaxy servers receive opaque identifiers and minimal account metadata.</p>
+<p>Session tokens use encrypted IP addresses (EIP) for privacy-preserving session validation without exposing end-user/player details.</p>
+<p><strong>Code Statistics:</strong></p>
+<ul>
+<li>Core3: +7,915 / -4,657 lines (SWGRealmsAPI integration)</li>
+<li>SWGRealms API Server: +5,799 / -589 lines (complete API implementation)</li>
+<li>swgdump: +45,577 / -6,618 lines (protocol decoder from scratch)</li>
+<li>swgrealms-platform: +252 / -169 lines (username validation)</li>
+</ul>
+<p><strong>Protocol Decoder (swgdump):</strong></p>
+<p>Built a complete C++17 implementation of SWG's custom UDP transport layer:</p>
+<ul>
+<li>Reliable channel state management with reordering and fragment aggregation</li>
+<li>Multiple encryption passes (identity, XOR, XOR buffer with LCG key stream)</li>
+<li>CRC verification (1-4 byte CRC-32)</li>
+<li>Support for both Pre-CU and NGE protocol variants</li>
+<li>Modular parser registry for extensibility</li>
+<li>100% validation against reference implementations</li>
+</ul>
+<p>The decoder successfully parses all baseline message types (PLAY, CREO, TANO, SHIP, etc.) and object controller messages, with structured JSON output for each.</p>
+<p><strong>Testing Infrastructure:</strong></p>
+<p>Created new client with an action-based architecture:</p>
+<ul>
+<li>LoginAccountAction: automated credential validation</li>
+<li>CreateCharacterAction: character creation with full customization</li>
+<li>ConnectToZoneAction: zone connection and scene loading verification</li>
+<li>Action dependency management for complex test scenarios</li>
+<li>JSON output for CI/CD integration</li>
+</ul>
+<h2 id="looking-forward">Looking Forward</h2>
+<p>This foundation work enables the next phase:</p>
+<p><strong>Automated Galaxy Provisioning</strong>: With all the APIs in place, spinning up new galaxies becomes a matter of clicking a button rather than manual server configuration.</p>
+<p><strong>Galaxy Management Dashboard</strong>: Now that we have complete character and galaxy APIs, I can build the web interface that lets galaxy owners manage their communities without touching databases directly.</p>
+<p><strong>Multi-Galaxy Analytics</strong>: With centralized data (but protected privacy), we can show galaxy owners how their community is growing without compromising individual player privacy.</p>
+<p><strong>Advanced Security Features</strong>: The API architecture makes it straightforward to add features like two factor authentication (2FA), anomaly detection, and account security alerts.</p>
+<h2 id="the-boring-but-critical-work">The Boring But Critical Work</h2>
+<p>I know this update is less flashy than "look at this cool new feature!" But this is the work that makes SWGRealms fundamentally different from traditional hosting. It's the difference between hoping nobody hacks your server and knowing that even if they do, player passwords and personal information aren't at risk.</p>
+<p>It's the foundation that lets us build features that would be impossible with direct database access. And it's the infrastructure that lets the platform scale from a handful of beta galaxies to potentially hundreds of communities without falling apart.</p>
+<p>Think of it like building a house. You don't see the foundation once the walls are up, but everything depends on getting it right.</p>
+<h2 id="development-philosophy">Development Philosophy</h2>
+<p>One thing I've learned from decades in this space: <strong>security is job zero</strong>. You can't bolt it on later. Every design decision in this update prioritizes protecting player privacy and enabling galaxy owners to focus on their communities rather than security operations.</p>
+<p>The privacy architecture isn't just about compliance or checking boxes. It's about building trust. Players should trust that their information is protected. Galaxy owners should trust that they won't be responsible for the next data breach.</p>
+<h2 id="timeline-reality-check">Timeline Reality Check</h2>
+<p>This work took 2.5 months of concentrated effort, roughly the equivalent of writing 4-5 novels worth of technical content, all validated to work correctly. For a volunteer project, that's the reality of building something properly rather than cutting corners.</p>
+<p>I'd rather take the time to get the foundation right than rush forward and have to rebuild it later when we discover the shortcuts don't scale or don't protect privacy properly.</p>
+<h2 id="what-s-next">What's Next</h2>
+<p>With the authentication foundation complete, I'm moving into:</p>
+<ol>
+<li><strong>Galaxy Automation</strong>: Launching new galaxies that leverage the SWGRealms API and development pipeline</li>
+<li><strong>Galaxy Management Dashboard</strong>: Visual tools for galaxy owners to manage their communities</li>
+<li><strong>Analytics Platform</strong>: Show galaxy owners community health without compromising privacy</li>
+<li><strong>Documentation</strong>: Comprehensive guides for galaxy owners integrating with the platform</li>
+</ol>
+<hr />
+<p><em>Questions about the privacy architecture or interested in beta testing? Contact us at <a href="mailto:interested@swgrealms.com">interested@swgrealms.com</a>.</em></p>
+
+        </div>
+        
+        <footer class="post-footer">
+            <a href="/updates/" class="back-link">&larr; Back to Updates</a>
+        </footer>
+    </article>
+</div>
+
+    </div>
+
+<script>
+// Mobile menu toggle functionality
+document.addEventListener('DOMContentLoaded', function() {
+    const mobileToggle = document.querySelector('.mobile-menu-toggle');
+    const mobileNav = document.querySelector('.mobile-nav');
+    
+    if (mobileToggle && mobileNav) {
+        mobileToggle.addEventListener('click', function() {
+            mobileNav.classList.toggle('active');
+            
+            // Animate hamburger icon
+            const spans = mobileToggle.querySelectorAll('span');
+            if (mobileNav.classList.contains('active')) {
+                spans[0].style.transform = 'rotate(45deg) translate(6px, 6px)';
+                spans[1].style.opacity = '0';
+                spans[2].style.transform = 'rotate(-45deg) translate(6px, -6px)';
+            } else {
+                spans[0].style.transform = 'none';
+                spans[1].style.opacity = '1';
+                spans[2].style.transform = 'none';
+            }
+        });
+    }
+});
+</script>
+
+<!-- build date: 2025-11-16 16:14:37 -->
+</body>
+</html>
