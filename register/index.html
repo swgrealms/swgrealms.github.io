@@ -47,10 +47,6 @@
                     
                 </div>
             </div>
-            <div class="nav-right">
-                <a href="/login/" class="nav-auth-btn nav-login-btn">Login</a>
-                <a href="/register/" class="nav-auth-btn nav-register-btn">Register</a>
-            </div>
             <div class="mobile-menu-toggle">
                 <span></span>
                 <span></span>
@@ -74,250 +70,69 @@
 
     <div class="content">
         
-<!-- Full-width SWGEmu notification banner -->
-<div class="swgemu-notification">
-    <div class="notification-content">
-        <h3>SWGEmu Users - Limited Time Offer</h3>
-        <p>For a limited time, SWGEmu users can claim their existing username in SWGRealms!</p>
-        <p>Sign-in with your existing SWGEmu username and password to link your SWGRealms and SWGEmu accounts.</p>
-        <a href="#" id="swgemuOfferBtn" class="notification-btn">Claim Your SWGEmu Username</a>
+<div class="hiatus-page">
+    <div class="hiatus-card">
+        <h1>SWGRealms is on hiatus</h1>
+        <p>Registration is closed and play.swgrealms.com is offline until further notice.</p>
+        <p>Recent events in the SWGEmu community have soured me on continuing my SWGRealms vision. Proof that all it takes is one bad apple to ruin it for all of us...</p>
+        <p>I'm spending my time cleaning up the mess and trying to enjoy some time with my family over the holidays. I'll decide what comes next after December 30, 2026. Patreon billing is paused.</p>
+        <p>Updates: <a href="/updates/">https://www.swgrealms.com/updates/</a></p>
+        <p class="hiatus-sig">-lk</p>
     </div>
 </div>
-
-<div class="auth-page">
-    <!-- Main Registration Form -->
-    <div class="auth-content">
-        <div class="auth-card">
-            <h1>Create New Account</h1>
-            <p>New to both SWGEmu and SWGRealms? Create a fresh account below.</p>
-            
-            <div class="auth-explanation">
-                <h3>What happens next:</h3>
-                <ul>
-                    <li>Click "Create Account" to go to our secure registration page</li>
-                    <li>Choose a username and enter your email address</li>
-                    <li>Create a secure password</li>
-                    <li>You'll be redirected back here once registered</li>
-                </ul>
-                
-                <div class="auth-note">
-                    <strong>Note:</strong> You may get an error if you choose a username that's already claimed by an existing SWGEmu user.
-                </div>
-            </div>
-            
-            <button id="registerBtn" class="auth-action-btn" type="button">Create New Account</button>
-        </div>
-    </div>
-</div>
-
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-    const registerBtn = document.getElementById('registerBtn');
-    const swgemuOfferBtn = document.getElementById('swgemuOfferBtn');
-    
-    // Handle new account registration
-    registerBtn.addEventListener('click', function(event) {
-        event.preventDefault();
-        event.stopPropagation();
-        
-        // Full page redirect to registration
-        const authUrl = 'https://api.swgrealms.com/auth/signup';
-        
-        console.log('Redirecting to registration...');
-        window.location.href = authUrl;
-        
-        return false;
-    });
-    
-    // Handle SWGEmu offer button - go to Cognito sign-in for existing users
-    swgemuOfferBtn.addEventListener('click', function(event) {
-        event.preventDefault();
-        event.stopPropagation();
-        
-        // Sign-in URL for existing SWGEmu users
-        const authUrl = 'https://api.swgrealms.com/auth/login';
-        
-        console.log('Redirecting SWGEmu user to sign-in...');
-        window.location.href = authUrl;
-        
-        return false;
-    });
-});
-</script>
 
 <style>
-/* Full-width SWGEmu notification banner - matching homepage sections */
-.swgemu-notification {
-    background: linear-gradient(135deg, rgba(212, 175, 55, 0.15) 0%, rgba(184, 148, 31, 0.15) 100%);
-    border: 2px solid #d4af37;
-    border-radius: 10px;
-    padding: 15px;
-    margin: 20px auto 0 auto; /* Top margin for spacing */
-    max-width: 1200px; /* Match homepage max-width */
-    width: calc(100% - 40px); /* Account for margins to avoid scrollbar */
+.hiatus-page {
     position: relative;
-    z-index: 5;
-}
-
-.notification-content {
-    text-align: center;
-}
-
-.notification-content h3 {
-    color: #d4af37;
-    margin: 0 0 8px 0;
-    font-size: 1.2em;
-    font-weight: bold;
-}
-
-.notification-content p {
-    color: #cccccc;
-    margin: 0 0 12px 0;
-    font-size: 0.95em;
-    line-height: 1.4;
-}
-
-.notification-btn {
-    display: inline-block;
-    background: linear-gradient(135deg, #d4af37 0%, #b8941f 100%);
-    color: #1f1f1f;
-    text-decoration: none;
-    font-weight: bold;
-    padding: 8px 16px;
-    border-radius: 4px;
-    transition: all 0.3s ease;
-    font-size: 0.9em;
-}
-
-.notification-btn:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 3px 10px rgba(212, 175, 55, 0.3);
-}
-
-/* Main auth page - positioned closer to notification */
-.auth-page {
-    position: relative;
+    min-height: calc(100vh - 80px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 16px;
     background: url('/background.svg') no-repeat center center fixed;
     background-size: cover;
-    padding: 40px 20px 20px 20px; /* Small top padding for gap */
-    display: flex;
-    align-items: flex-start; /* Align to top instead of center */
-    justify-content: center;
 }
 
-.auth-content {
-    text-align: center;
-    z-index: 10;
-}
-
-.auth-card {
+.hiatus-card {
     background: rgba(31, 31, 31, 0.9);
     border: 2px solid #d4af37;
     border-radius: 10px;
     padding: 40px;
     backdrop-filter: blur(10px);
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-    max-width: 500px;
+    max-width: 560px;
+    color: #cccccc;
 }
 
-.auth-card h1 {
+.hiatus-card h1 {
     color: #d4af37;
-    margin-bottom: 10px;
+    margin: 0 0 20px;
     font-size: 2em;
+    line-height: 1.25;
 }
 
-.auth-card p {
-    color: #cccccc;
-    margin-bottom: 30px;
+.hiatus-card p {
+    margin: 0 0 16px;
     font-size: 1.1em;
+    line-height: 1.6;
 }
 
-.auth-explanation {
-    text-align: left;
-    margin-bottom: 30px;
-    padding: 20px;
-    background: rgba(0, 0, 0, 0.3);
-    border-radius: 8px;
-    border: 1px solid rgba(212, 175, 55, 0.3);
-}
-
-.auth-explanation h3 {
+.hiatus-card a {
     color: #d4af37;
-    margin-top: 0;
-    margin-bottom: 15px;
-    font-size: 1.2em;
+    overflow-wrap: anywhere;
 }
 
-.auth-explanation ul {
-    color: #cccccc;
-    margin-bottom: 20px;
-    padding-left: 20px;
-}
-
-.auth-explanation li {
-    margin-bottom: 8px;
-    line-height: 1.4;
-}
-
-.auth-note {
-    background: rgba(212, 175, 55, 0.1);
-    border-left: 3px solid #d4af37;
-    padding: 12px;
-    margin-bottom: 0;
-    border-radius: 4px;
-    color: #cccccc;
-    font-size: 0.9em;
-    line-height: 1.4;
-}
-
-.auth-note strong {
+.hiatus-sig {
     color: #d4af37;
-}
-
-.auth-action-btn {
-    background: linear-gradient(135deg, #d4af37 0%, #b8941f 100%);
-    color: #1f1f1f;
-    border: none;
-    padding: 15px 30px;
-    font-size: 1.1em;
-    font-weight: bold;
-    border-radius: 5px;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    display: block;
-}
-
-.auth-action-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
 }
 
 @media (max-width: 768px) {
-    .swgemu-notification {
-        margin: 20px auto 0 auto; /* Normal margin on mobile too */
-        width: calc(100% - 20px); /* Smaller margins on mobile */
-    }
-    
-    .notification-content h3 {
-        font-size: 1.1em;
-    }
-    
-    .notification-content p {
-        font-size: 0.9em;
-    }
-    
-    .auth-page {
-        padding: 30px 10px 10px 10px; /* Smaller gap on mobile */
-    }
-    
-    .auth-card {
-        margin: 0;
+    .hiatus-card {
         padding: 30px 20px;
-        max-width: none;
     }
-    
-    .auth-explanation {
-        padding: 15px;
+
+    .hiatus-card h1 {
+        font-size: 1.6em;
     }
 }
 </style>
@@ -350,6 +165,6 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 </script>
 
-<!-- build date: 2025-11-16 16:14:37 -->
+<!-- build date: 2026-12-06 12:12:04 -->
 </body>
 </html>

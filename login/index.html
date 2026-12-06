@@ -47,10 +47,6 @@
                     
                 </div>
             </div>
-            <div class="nav-right">
-                <a href="/login/" class="nav-auth-btn nav-login-btn">Login</a>
-                <a href="/register/" class="nav-auth-btn nav-register-btn">Register</a>
-            </div>
             <div class="mobile-menu-toggle">
                 <span></span>
                 <span></span>
@@ -74,170 +70,69 @@
 
     <div class="content">
         
-<div class="auth-page">
-    <!-- Main content -->
-    <div class="auth-content">
-        <div class="auth-card">
-            <h1>Welcome Back</h1>
-            <p>Ready to sign in to your SWGRealms account?</p>
-            
-            <div class="auth-explanation">
-                <h3>What happens next:</h3>
-                <ul>
-                    <li>Click "Sign In" to go to our secure login page</li>
-                    <li>Enter your username and password</li>
-                    <li>You'll be redirected back here once signed in</li>
-                </ul>
-                
-                <div class="auth-note">
-                    <strong>For SWGEmu Users:</strong> Use your existing SWGEmu username and password. You'll be asked to validate your email and create a new password for security.
-                </div>
-                
-                <div class="auth-note">
-                    <strong>New Users:</strong> Welcome! You can create a new account. Note: You may get an error if you choose an existing SWGEmu username.
-                </div>
-            </div>
-            
-            <button id="loginBtn" class="auth-action-btn" type="button">Sign In</button>
-        </div>
+<div class="hiatus-page">
+    <div class="hiatus-card">
+        <h1>SWGRealms is on hiatus</h1>
+        <p>Registration is closed and play.swgrealms.com is offline until further notice.</p>
+        <p>Recent events in the SWGEmu community have soured me on continuing my SWGRealms vision. Proof that all it takes is one bad apple to ruin it for all of us...</p>
+        <p>I'm spending my time cleaning up the mess and trying to enjoy some time with my family over the holidays. I'll decide what comes next after December 30, 2026. Patreon billing is paused.</p>
+        <p>Updates: <a href="/updates/">https://www.swgrealms.com/updates/</a></p>
+        <p class="hiatus-sig">-lk</p>
     </div>
 </div>
 
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-    const loginBtn = document.getElementById('loginBtn');
-    
-    loginBtn.addEventListener('click', function(event) {
-        event.preventDefault();
-        event.stopPropagation();
-        
-        // Full page redirect to authentication
-        const authUrl = 'https://api.swgrealms.com/auth/login';
-        
-        console.log('Redirecting to authentication...');
-        window.location.href = authUrl;
-        
-        return false;
-    });
-});
-</script>
-
 <style>
-.auth-page {
+.hiatus-page {
     position: relative;
     min-height: calc(100vh - 80px);
     display: flex;
     align-items: center;
     justify-content: center;
-    overflow: hidden;
+    padding: 40px 16px;
     background: url('/background.svg') no-repeat center center fixed;
     background-size: cover;
 }
 
-.auth-content {
-    text-align: center;
-    z-index: 10;
-}
-
-.auth-card {
+.hiatus-card {
     background: rgba(31, 31, 31, 0.9);
     border: 2px solid #d4af37;
     border-radius: 10px;
     padding: 40px;
     backdrop-filter: blur(10px);
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-    max-width: 500px;
-}
-
-.auth-card h1 {
-    color: #d4af37;
-    margin-bottom: 10px;
-    font-size: 2.5em;
-}
-
-.auth-card p {
+    max-width: 560px;
     color: #cccccc;
-    margin-bottom: 30px;
-    font-size: 1.2em;
 }
 
-.auth-explanation {
-    text-align: left;
-    margin-bottom: 30px;
-    padding: 20px;
-    background: rgba(0, 0, 0, 0.3);
-    border-radius: 8px;
-    border: 1px solid rgba(212, 175, 55, 0.3);
-}
-
-.auth-explanation h3 {
+.hiatus-card h1 {
     color: #d4af37;
-    margin-top: 0;
-    margin-bottom: 15px;
-    font-size: 1.2em;
+    margin: 0 0 20px;
+    font-size: 2em;
+    line-height: 1.25;
 }
 
-.auth-explanation ul {
-    color: #cccccc;
-    margin-bottom: 20px;
-    padding-left: 20px;
-}
-
-.auth-explanation li {
-    margin-bottom: 8px;
-    line-height: 1.4;
-}
-
-.auth-note {
-    background: rgba(212, 175, 55, 0.1);
-    border-left: 3px solid #d4af37;
-    padding: 12px;
-    margin-bottom: 15px;
-    border-radius: 4px;
-    color: #cccccc;
-    font-size: 0.9em;
-    line-height: 1.4;
-}
-
-.auth-note:last-child {
-    margin-bottom: 0;
-}
-
-.auth-note strong {
-    color: #d4af37;
-}
-
-.auth-action-btn {
-    background: linear-gradient(135deg, #d4af37 0%, #b8941f 100%);
-    color: #1f1f1f;
-    border: none;
-    padding: 15px 30px;
+.hiatus-card p {
+    margin: 0 0 16px;
     font-size: 1.1em;
-    font-weight: bold;
-    border-radius: 5px;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    display: block;
+    line-height: 1.6;
 }
 
-.auth-action-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+.hiatus-card a {
+    color: #d4af37;
+    overflow-wrap: anywhere;
+}
+
+.hiatus-sig {
+    color: #d4af37;
 }
 
 @media (max-width: 768px) {
-    .auth-card {
-        margin: 0 20px;
+    .hiatus-card {
         padding: 30px 20px;
-        max-width: none;
     }
-    
-    .auth-card h1 {
-        font-size: 2em;
-    }
-    
-    .auth-explanation {
-        padding: 15px;
+
+    .hiatus-card h1 {
+        font-size: 1.6em;
     }
 }
 </style>
@@ -270,6 +165,6 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 </script>
 
-<!-- build date: 2025-11-16 16:14:37 -->
+<!-- build date: 2026-12-06 12:12:04 -->
 </body>
 </html>
