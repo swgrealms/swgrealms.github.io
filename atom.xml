@@ -5,8 +5,39 @@
     <link rel="self" type="application/atom+xml" href="https://www.swgrealms.com/atom.xml"/>
     <link rel="alternate" type="text/html" href="https://www.swgrealms.com"/>
     <generator uri="https://www.getzola.org/">Zola</generator>
-    <updated>2025-11-16T00:00:00+00:00</updated>
+    <updated>2026-12-06T00:00:00+00:00</updated>
     <id>https://www.swgrealms.com/atom.xml</id>
+    <entry xml:lang="en">
+        <title>SWGRealms is on hiatus</title>
+        <published>2026-12-06T00:00:00+00:00</published>
+        <updated>2026-12-06T00:00:00+00:00</updated>
+        
+        <author>
+          <name>
+            
+              Unknown
+            
+          </name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://www.swgrealms.com/updates/swgrealms-is-on-hiatus/"/>
+        <id>https://www.swgrealms.com/updates/swgrealms-is-on-hiatus/</id>
+        
+        <content type="html" xml:base="https://www.swgrealms.com/updates/swgrealms-is-on-hiatus/">&lt;p&gt;Effective immediately, SWGRealms is on hiatus. I&#x27;ve closed registration and taken play.swgrealms.com offline, and Patreon billing is paused until I decide what comes next.&lt;&#x2F;p&gt;
+&lt;p&gt;My last update here was just over a year ago. I went quiet, but the work didn&#x27;t stop. A lot of it went into a new game launcher with anti-cheat and bot protection built in, and alongside it I stood up the servers to run galaxies on and a documentation site for our patrons. In March I stepped away to write a book, and by May I was back experimenting with the SWGRealms concept. I&#x27;d written over 140,000 lines of code when one person in the SWGEmu community decided to tear it all down.&lt;&#x2F;p&gt;
+&lt;p&gt;This was NOT an in-game exploit. They went after the community&#x27;s infrastructure itself. They tried to take money from our PayPal account and to break into our forums to get at members&#x27; personal information and passwords, and they got away with private source code, including the code behind Eye of Sauron and our analytics, systems I&#x27;ve spent hundreds of hours of my life building. Most of you will know who I&#x27;m talking about; they bragged about it all over the place. I&#x27;m not naming them, because this is about what it cost and not about them.&lt;&#x2F;p&gt;
+&lt;p&gt;None of it took much skill. It took a script kiddie pointing an AI at us and saying &#x27;let&#x27;s ruin their day&#x27;, all to boost their own ego. There&#x27;s an old saying in security: defenders have to be right every time; attackers only need to be right once.&lt;&#x2F;p&gt;
+&lt;p&gt;After locking things down at SWGEmu, I spent hours auditing SWGRealms and did not find any indication of compromise in SWGRealms systems.&lt;&#x2F;p&gt;
+&lt;p&gt;They did set up a phishing site, clearly designed to confuse people and steal their user IDs and passwords. If you typed your username and password into anything that looked like SWGRealms but wasn&#x27;t on swgrealms.com, change that password everywhere you&#x27;ve used it. They also tried to use the SWGEmu account linking in SWGRealms to fool people. I found their attempts, and no sign it worked on anyone.&lt;&#x2F;p&gt;
+&lt;p&gt;Since then I&#x27;ve spent my mornings and my nights cleaning up after them, and my weekends have turned into sixteen-hour days of the same. That&#x27;s time I took from my family and from the work I&#x27;d promised you. I&#x27;ve donated $13,033.07 of my own money to this community over the years, on top of the time. Rather than contribute or donate, this person would pay for an AI to attack our servers.&lt;&#x2F;p&gt;
+&lt;p&gt;All of this has soured me on continuing my SWGRealms vision, and I need time to think about what I want to do next.&lt;&#x2F;p&gt;
+&lt;p&gt;What they did is a crime, and doing it across state lines makes it a federal one. I know exactly who did it, and the logs tie the AI sessions they ran from their home connection to the VPN they hid behind afterward. I&#x27;m talking to my lawyer about next steps. More money down the drain.&lt;&#x2F;p&gt;
+&lt;p&gt;Proof that all it takes is one bad apple to ruin it for all of us.&lt;&#x2F;p&gt;
+&lt;p&gt;After December 30 I&#x27;ll decide what, if anything, comes next, and I&#x27;ll post it here first. Thank you to everyone who supported this, with a Patreon pledge or just a kind word along the way. You&#x27;re the reason this decision is hard.&lt;&#x2F;p&gt;
+&lt;p&gt;-lk&lt;&#x2F;p&gt;
+</content>
+        
+    </entry>
     <entry xml:lang="en">
         <title>Developer Update 004 - Privacy, Protocol, and Platform Foundations</title>
         <published>2025-11-16T00:00:00+00:00</published>
